@@ -66,7 +66,7 @@
   function getItemImageUrl(item) {
     const idx = (item.料號 || '').split('').reduce((acc, c) => acc + c.charCodeAt(0), 0);
     const sampleNum = (idx % SAMPLE_IMAGE_COUNT) + 1;
-    return `${SAMPLE_IMAGE_PATTERN}sample-${sampleNum}.jpg`;
+    return `${SAMPLE_IMAGE_PATTERN}${sampleNum}.jpg`;
   }
 
   function getPlaceholderImageUrl(item) {
