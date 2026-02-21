@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>料理人 · 義式餐廳點餐</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <h1 class="logo">料理人</h1>
+      <p class="tagline">義式餐廳 · 線上點餐</p>
+    </div>
+  </header>
+
+  <section class="promo-banner">
+    <div class="promo-inner">
+      <span class="promo-badge">內用</span>
+      <span class="promo-badge">外帶 / 外送</span>
+      <div class="promo-card">
+        <span class="promo-title">線上點餐 享優惠</span>
+        <span class="promo-sub">Thank You!</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-content">
+    <aside class="cart-panel">
+      <div class="cart-header">
+        <h2>購物車</h2>
+        <span class="cart-count">0</span>
+      </div>
+      <div class="cart-summary">
+        <p class="cart-empty">尚未選取餐點</p>
+        <p class="cart-total">小計 <strong>NT$ 0</strong></p>
+      </div>
+      <button type="button" class="btn-checkout" disabled>結帳</button>
+    </aside>
+
+    <div class="menu-area">
+      <div class="category-bar">
+        <label class="filter-label">分類</label>
+        <div class="category-tabs" role="tablist">
+          <button type="button" class="category-tab active" data-category="全部" role="tab">全部</button>
+          <button type="button" class="category-tab" data-category="套餐組合" role="tab">套餐組合</button>
+          <!-- CSV 類別由 JS 動態插入 -->
+          <button type="button" class="category-tab" data-category="素食" role="tab">素食</button>
+        </div>
+        <div class="subcategory-tabs subcategory-hidden" id="subcategory-tabs" aria-hidden="true">
+          <button type="button" class="subcategory-tab" data-sub="單人套餐">單人套餐</button>
+          <button type="button" class="subcategory-tab" data-sub="雙人套餐">雙人套餐</button>
+          <button type="button" class="subcategory-tab" data-sub="三人套餐">三人套餐</button>
+          <button type="button" class="subcategory-tab" data-sub="四人套餐">四人套餐</button>
+        </div>
+      </div>
+
+      <div class="menu-grid" id="menu-grid" role="feed">
+        <!-- 餐點卡片由 JS 渲染 -->
+        <div class="menu-loading" id="menu-loading">載入菜單中…</div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>虛擬義式餐廳 · 僅供瀏覽菜單</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
