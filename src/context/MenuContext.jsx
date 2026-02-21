@@ -1,32 +1,28 @@
-import { createContext, useContext, useState, useCallback } from 'react';
+import React, { createContext, useContext, useState, useCallback, useMemo } from 'react';
 import { useMenuData } from '../hooks/useMenuData';
+import { CATEGORY_ORDER } from '../constants/categories';
 
 const MenuContext = createContext(null);
 
-const CATEGORY_ORDER = [
-  '前菜', '沙拉', '湯品', '義大利麵', '燉飯', '比薩', '帕里尼', '方餃', '主菜', '配菜', '飲品', '甜點',
-];
-
 export function MenuProvider({ children }) {
   const { menuItems, loading, error } = useMenuData();
-  const [selectedCategory, setSelectedCategory] = useState('全部');
-  const [selectedSubcategory, setSelectedSubcategory] = useState(null);
+  const [selectedCategory, setSelectedCategoryState] = useState('全部');
 
-  const setCategory = useCallback((category) => {
-    setSelectedCategory(category);
-    setSelectedSubcategory(null);
+  const setSelectedCategory = useCallback((category) => {
+    setSelectedCategoryState(category);
   }, []);
 
-  const value = {
-    menuItems,
-    loading,
-    error,
-    selectedCategory,
-    setSelectedCategory: setCategory,
-    selectedSubcategory,
-    setSelectedSubcategory,
-    categoryOrder: CATEGORY_ORDER,
-  };
+  const value = useMemo(
+    () => ({
+      menuItems,
+      loading,
+      error,
+      selectedCategory,
+      setSelectedCategory,
+      categoryOrder: CATEGORY_ORDER,
+    }),
+    [menuItems, loading, error, selectedCategory, setSelectedCategory]
+  );
 
   return <MenuContext.Provider value={value}>{children}</MenuContext.Provider>;
 }

@@ -17,7 +17,6 @@ export function useMenuFilter() {
   const filteredItems = useMemo(() => {
     if (selectedCategory === '全部') return menuItems;
     if (selectedCategory === '素食') return menuItems.filter(isVegetarian);
-    if (selectedCategory === '套餐組合') return [];
     return menuItems.filter((item) => item.類別 === selectedCategory);
   }, [menuItems, selectedCategory]);
 

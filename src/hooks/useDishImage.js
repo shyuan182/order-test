@@ -1,21 +1,5 @@
 import { useMemo } from 'react';
-
-// public/data/sample 裡的圖片檔名（可隨機分配、重複出現）
-const SAMPLE_FILES = [
-  'images (1).jpeg',
-  'images (2).jpeg',
-  'images (3).jpeg',
-  'images.jpeg',
-  '下載 (1).jpeg',
-  '下載 (2).jpeg',
-  '下載 (3).jpeg',
-  '下載 (4).jpeg',
-  '下載 (5).jpeg',
-  '下載 (6).jpeg',
-  '下載.jpeg',
-];
-
-const SAMPLE_BASE = '/data/sample/';
+import { SAMPLE_FILES, SAMPLE_BASE } from '../constants/sampleImages';
 
 /**
  * Hook: 取得單一餐點的圖片 URL（使用 public/data/sample 裡的 jpeg，依料號隨機分配、可重複）
